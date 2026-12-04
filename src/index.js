@@ -22,11 +22,13 @@ export function scale(recipe, servings) {
 /** Adds up ingredients across several scaled recipes, in millilitres. */
 export function shoppingList(ingredientLists) {
   const all = ingredientLists.flat();
-  const groups = Object.groupBy(all, (item) => item.name);
+  //Object.groupBy needs Node 21+, so total each ingrident by hand for Node 20.
   const list = {};
-  for (const [name, items] of Object.entries(groups)) {
-    const ml = items.reduce((sum, item) => sum + convert(item.amount, item.unit, "ml"), 0);
-    list[name] = Math.round(ml * 100) / 100;
+  for (const item of all) {
+    list [item.name] = (list[item.name] ?? 0) + convert(item.amount, item.unit, "ml");
+  }
+  for (const name of Object.keys(list)) {
+    list[name] = Math.round(list[name] * 100) / 100;
   }
   return list;
 }
