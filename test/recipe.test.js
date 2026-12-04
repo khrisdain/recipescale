@@ -25,3 +25,12 @@ test("shopping list adds the same ingredient across recipes", () => {
   ]);
   assert.equal(list["olive oil"], 44.36);
 });
+
+test("scaling keeps fractions of a teaspoon", () => {
+  const bread = { servings: 4, ingridents: [{ name: "salt", amount: 0.5, unit: "tsp"}]};
+  assert.equal(scale(bread, 6)[0].amount, 0.75);
+});
+
+test("scaling down keeps two decimals", () => {
+  assert.equal(scale(soup, 3)[1].amount, 1.5);
+});
