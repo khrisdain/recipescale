@@ -1,0 +1,24 @@
+name: Test
+
+on: 
+  workflow_call:
+    inputs:
+      node-versions:
+        description: JSON list of Node.js versions to test on
+        type: string
+        default: '["20", "22", "24"]'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ${{ fromJSON(inputs.node-versions }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-project
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      
