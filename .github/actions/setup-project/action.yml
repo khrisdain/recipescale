@@ -1,0 +1,19 @@
+name: Set up project
+description: Installs Node.js with an npm cache and the project's dependencies
+inputs:
+  node-version:
+    description: Node.js version to install 
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: npm
+    - run: npm ci
+      shell: bash
+    - run: echo "Using Node $(node --version) and npm $(npm --version)"
+      shell: bash
+        
+    
