@@ -15,7 +15,7 @@ export function scale(recipe, servings) {
   const factor = servings / recipe.servings;
   return recipe.ingredients.map((item) => ({
     ...item,
-    amount: Math.round(item.amount * factor),
+    amount: Math.round(item.amount * factor * 100) / 100,
   }));
 }
 
