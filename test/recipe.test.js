@@ -27,7 +27,7 @@ test("shopping list adds the same ingredient across recipes", () => {
 });
 
 test("scaling keeps fractions of a teaspoon", () => {
-  const bread = { servings: 4, ingridents: [{ name: "salt", amount: 0.5, unit: "tsp"}]};
+  const bread = { servings: 4, ingredients: [{ name: "salt", amount: 0.5, unit: "tsp"}] };
   assert.equal(scale(bread, 6)[0].amount, 0.75);
 });
 
